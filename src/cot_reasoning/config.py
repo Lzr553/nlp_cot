@@ -60,6 +60,7 @@ class AppConfig:
     strategy: StrategyConfig = field(default_factory=StrategyConfig)
     seed: int = 42
     output_dir: str = "./output"
+    max_workers: int = 8                # 并发题目数 (1 = 串行)
 
     @classmethod
     def from_yaml(cls, path: str | Path) -> "AppConfig":
@@ -74,6 +75,7 @@ class AppConfig:
             strategy=strategy,
             seed=raw.get("seed", 42),
             output_dir=raw.get("output_dir", "./output"),
+            max_workers=raw.get("max_workers", 8),
         )
 
     def resolve_api_key(self) -> None:

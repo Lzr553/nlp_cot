@@ -116,17 +116,25 @@ def main():
 
     strategy = create_strategy(config.strategy.name, **strategy_kwargs)
 
-    # ---- 推理 ----
-    logger.info(f"Running inference on {len(eval_samples)} samples...")
+    # ---- 推理 (并发执行，每道题独立) ----
+    logger.info(f"Running inference on {len(eval_samples)} samples (max_workers={config.max_workers})...")
+    from concurrent.futures import ThreadPoolExecutor
     from tqdm import tqdm
 
-    predictions = []
-    references = []
+    references = [s.correct for s in eval_samples]
 
-    for sample in tqdm(eval_samples, desc="Reasoning"):
-        pred = strategy.reason(sample)
-        predictions.append(pred)
-        references.append(sample.correct)
+    if config.max_workers <= 1:
+        predictions = [
+            strategy.reason(s) for s in tqdm(eval_samples, desc="Reasoning")
+        ]
+    else:
+        with ThreadPoolExecutor(max_workers=config.max_workers) as executor:
+            # executor.map 保持输入顺序，predictions 与 references 一一对应
+            predictions = list(tqdm(
+                executor.map(strategy.reason, eval_samples),
+                total=len(eval_samples),
+                desc="Reasoning",
+            ))
 
     # ---- 评估 ----
     metrics = compute_accuracy(predictions, references)

@@ -46,12 +46,16 @@ class MultiAgentDebateStrategy(BaseStrategy):
         prompt = self._build_prompt(sample, include_answer=True)
         agent_names = [f"Agent_{i+1}" for i in range(self.num_agents)]
 
+        # 每个 agent 的固定身份设定 (独立推理和辩论轮都复用)
+        agent_systems = {
+            name: f"You are {name}, a careful mathematical reasoner. Think step by step."
+            for name in agent_names
+        }
+
         # Round 0: 独立推理
         responses = {}
         for name in agent_names:
-            # 不同 Agent 用不同的 system prompt 引导不同视角
-            system = f"You are {name}, a careful mathematical reasoner. Think step by step."
-            resp = self.client.chat(prompt, system=system, temperature=0.3)
+            resp = self.client.chat(prompt, system=agent_systems[name], temperature=0.3)
             responses[name] = resp
 
         # Debate rounds
@@ -72,7 +76,7 @@ class MultiAgentDebateStrategy(BaseStrategy):
                     f"Then provide your final answer. "
                     f"End with 'Therefore, the answer is [A/B/C/D/E].'"
                 )
-                resp = self.client.chat(debate_prompt, temperature=0.3)
+                resp = self.client.chat(debate_prompt, system=agent_systems[name], temperature=0.3)
                 new_responses[name] = resp
             responses = new_responses
 

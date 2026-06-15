@@ -1,0 +1,54 @@
+Strategy: self_consistency
+Model: deepseek-chat
+Accuracy: 0.9149
+Correct: 43/47
+Unknown: 0
+
+Per-sample results:
+0: pred=B ref=B ✓
+1: pred=B ref=B ✓
+2: pred=D ref=D ✓
+3: pred=D ref=D ✓
+4: pred=C ref=C ✓
+5: pred=E ref=E ✓
+6: pred=D ref=D ✓
+7: pred=C ref=B ✗
+8: pred=A ref=A ✓
+9: pred=C ref=C ✓
+10: pred=D ref=D ✓
+11: pred=C ref=C ✓
+12: pred=A ref=A ✓
+13: pred=A ref=A ✓
+14: pred=D ref=D ✓
+15: pred=D ref=D ✓
+16: pred=C ref=C ✓
+17: pred=E ref=C ✗
+18: pred=A ref=A ✓
+19: pred=E ref=E ✓
+20: pred=A ref=A ✓
+21: pred=D ref=D ✓
+22: pred=D ref=D ✓
+23: pred=C ref=C ✓
+24: pred=A ref=A ✓
+25: pred=B ref=B ✓
+26: pred=A ref=A ✓
+27: pred=B ref=B ✓
+28: pred=A ref=A ✓
+29: pred=E ref=B ✗
+30: pred=B ref=B ✓
+31: pred=B ref=B ✓
+32: pred=A ref=A ✓
+33: pred=D ref=D ✓
+34: pred=A ref=A ✓
+35: pred=D ref=D ✓
+36: pred=A ref=A ✓
+37: pred=A ref=A ✓
+38: pred=A ref=A ✓
+39: pred=C ref=C ✓
+40: pred=A ref=A ✓
+41: pred=B ref=B ✓
+42: pred=B ref=B ✓
+43: pred=E ref=E ✓
+44: pred=A ref=A ✓
+45: pred=C ref=D ✗
+46: pred=B ref=B ✓

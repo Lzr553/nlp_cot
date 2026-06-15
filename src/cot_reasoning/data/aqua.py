@@ -129,6 +129,7 @@ def extract_answer(text: str) -> Optional[str]:
     """从模型输出中提取答案选项 (A-E)。
 
     支持多种格式:
+    - "\\boxed{E}" (LaTeX, DeepSeek/数学模型常用)
     - "The answer is E"
     - "Therefore, the answer is (E)"
     - "E" (单独行)
@@ -138,12 +139,17 @@ def extract_answer(text: str) -> Optional[str]:
 
     text = text.strip()
 
-    # 尝试匹配 "answer is X" 模式
-    m = re.search(r"(?:answer\s*(?:is|:)?\s*)([A-E])", text, re.IGNORECASE)
+    # 优先匹配 \boxed{X} (DeepSeek 等模型的最终答案标记)
+    m = re.search(r"\\boxed\{\s*\(?([A-E])\)?\s*\}", text, re.IGNORECASE)
     if m:
         return m.group(1).upper()
 
-    # 尝试匹配 (X) 或 X) 或 X.
+    # 匹配 "answer is X" 模式 (容忍 **、$、( 、空格等前缀杂符)
+    m = re.search(r"answer\s*(?:is|:)?[\s\*\$\(\{]*([A-E])\b", text, re.IGNORECASE)
+    if m:
+        return m.group(1).upper()
+
+    # 匹配 (X) 或 X) 或 X.
     m = re.search(r"\(?([A-E])\)?[\.\)]?\s*$", text)
     if m:
         return m.group(1).upper()

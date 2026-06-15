@@ -18,6 +18,10 @@ import logging
 import random
 from pathlib import Path
 
+# 自动加载项目根目录下的 .env (存放 DEEPSEEK_API_KEY 等密钥)
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).parent / ".env")
+
 from cot_reasoning.config import AppConfig
 from cot_reasoning.data.aqua import load_aqua
 from cot_reasoning.llm.client import LLMClient

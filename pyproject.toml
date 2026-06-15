@@ -1,0 +1,26 @@
+[project]
+name = "cot-reasoning"
+version = "0.1.0"
+description = "基于大语言模型的思维链推理 — CoT 策略探索与评测"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.0.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65.0",
+    "numpy>=1.24.0",
+    "datasets>=2.14.0",
+]
+
+[project.scripts]
+run = "cot_reasoning.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+]

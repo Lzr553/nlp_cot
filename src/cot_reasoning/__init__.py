@@ -1,10 +1,8 @@
 """cot-reasoning: 基于大语言模型的思维链推理框架。
 
-支持的策略:
-- 基础 CoT (Zero-shot / Few-shot)
-- Self-Consistency (多条推理路径 + 投票)
-- 检索增强 CoT (IRCoT)
-- Multi-Agent Debate
+实验入口:
+- multirun_math.py  — MATH 竞赛数学（5 策略消融）
+- ircot/run.py      — HotpotQA 多跳问答（Direct vs IRCoT）
 """
 
 __version__ = "0.1.0"

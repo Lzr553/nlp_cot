@@ -14,21 +14,12 @@ max_workers: 8
 # LLM API 配置
 # ---------------------------------------------------------------------------
 llm:
-  # 提供商: deepseek | openai | qwen
   provider: deepseek
-
-  # API key — 留空则从环境变量读取 (DEEPSEEK_API_KEY / OPENAI_API_KEY / DASHSCOPE_API_KEY)
   api_key: ""
-
-  # API 地址
   api_base: "https://api.deepseek.com/v1"
-
-  # 模型名称
-  model: "deepseek-chat"
-
-  # 生成参数
+  model: "deepseek-v4-pro"
   max_tokens: 2048
-  temperature: 0.0 # 0 = 贪婪解码 (CoT 建议用 0)
+  temperature: 0.0
   top_p: 1.0
   timeout: 120
 
@@ -36,35 +27,26 @@ llm:
 # 数据配置
 # ---------------------------------------------------------------------------
 data:
-  # 数据集: aqua (AQuA-RAT, ~254 条选择题)
-  dataset: aqua
-
-  # 本地路径 (留空 = 自动从 HF/GitHub 下载)
-  dataset_path: ""
-
-  # 数据分割 (AQuA 只有一个 split: test)
+  # 数据分割
   split: test
 
-  # 最大样本数 (调试用, 跑全量设 null)
-  max_samples: 50 # 先跑 50 条验证流程
+  # 默认难度（MATH Level 5 = 最难档）
+  min_level: 5
+  max_level: 5
+
+  # 最大样本数
+  max_samples: 150
 
 # ---------------------------------------------------------------------------
 # 推理策略配置
 # ---------------------------------------------------------------------------
 strategy:
-  # 策略: cot | self_consistency | rag_cot | multi_agent
-  name: cot
-
-  # Few-shot 示例数 (0 = zero-shot)
+  # Few-shot 示例数
   few_shot_examples: 3
 
-  # ---- Self-Consistency ----
+  # ---- Self-Consistency / Verifier ----
   num_paths: 5
 
-  # ---- RAG ----
-  retriever: bm25
-  top_k: 3
-
   # ---- Multi-Agent ----
-  num_agents: 2
+  num_agents: 3
   debate_rounds: 2

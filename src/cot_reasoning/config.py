@@ -28,27 +28,21 @@ class LLMConfig:
 class DataConfig:
     """数据配置。"""
 
-    dataset: str = "aqua"               # aqua (AQuA-RAT)
-    dataset_path: str = ""              # 本地路径 (留空自动从 HF 下载)
     split: str = "test"                 # 数据分割
     max_samples: Optional[int] = None   # 最大样本数 (调试用)
+    min_level: int = 5                  # MATH 最低难度
+    max_level: int = 5                  # MATH 最高难度
 
 
 @dataclass
 class StrategyConfig:
     """推理策略配置。"""
 
-    name: str = "cot"                   # cot | self_consistency | rag_cot | multi_agent
-    # 通用
+    name: str = "cot"                   # direct | zero_shot_cot | cot | self_consistency | multi_agent
     few_shot_examples: int = 3          # Few-shot 示例数
-    # Self-Consistency
-    num_paths: int = 5                  # 推理路径数
-    # RAG
-    retriever: str = "bm25"             # bm25 | dense
-    top_k: int = 3                      # 检索 top-k
-    # Multi-Agent
-    num_agents: int = 2                 # Agent 数量
-    debate_rounds: int = 2              # 辩论轮数
+    num_paths: int = 7                  # Self-Consistency: 推理路径数 (奇数避免平票)
+    num_agents: int = 3                 # Multi-Agent Debate: Agent 数量
+    debate_rounds: int = 2              # Multi-Agent Debate: 辩论轮数
 
 
 @dataclass
@@ -85,6 +79,8 @@ class AppConfig:
                 "deepseek": "DEEPSEEK_API_KEY",
                 "openai": "OPENAI_API_KEY",
                 "qwen": "DASHSCOPE_API_KEY",
+                "zhipu": "ZHIPU_API_KEY",
+                "siliconflow": "SILICONFLOW_API_KEY",
             }
             env_var = env_map.get(self.llm.provider, "OPENAI_API_KEY")
             self.llm.api_key = os.environ.get(env_var, "")

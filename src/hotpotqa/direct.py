@@ -9,8 +9,9 @@ from dotenv import load_dotenv; load_dotenv(ROOT / ".env")
 
 from cot_reasoning.config import AppConfig
 from cot_reasoning.llm.client import LLMClient
+from cot_reasoning.output_paths import result_path
 from cot_reasoning.hotpotqa_strategies import (
-    load_hotpotqa, reason_direct, run_strategy, token_f1,
+    load_hotpotqa, reason_direct, run_strategy, token_f1, exact_match,
 )
 
 
@@ -31,20 +32,22 @@ def main():
     samples = load_hotpotqa(ROOT / "data" / ".hotpotqa_dev.json", args.max_samples)
     print(f"共加载 {len(samples)} 题\n", flush=True)
 
-    preds, avg_f1, api_failed = run_strategy(
+    preds, avg_f1, avg_em, api_failed = run_strategy(
         lambda s: reason_direct(s, client), samples, config.max_workers)
     n_valid = len(samples) - api_failed
-    print(f"  Direct  F1: {avg_f1:.2%}  (API失败 {api_failed}/{len(samples)}; 参与统计 {n_valid}题)",
+    print(f"  Direct  EM: {avg_em:.2%}  F1: {avg_f1:.2%}  "
+          f"(API失败 {api_failed}/{len(samples)}; 参与统计 {n_valid}题)",
           flush=True)
 
-    out = ROOT / "output" / "results_direct_hotpotqa.txt"
-    out.parent.mkdir(exist_ok=True)
+    out = result_path(ROOT, config.output_dir, config.llm.model,
+                      "results_direct_hotpotqa.txt")
     with open(out, "w", encoding="utf-8") as f:
-        f.write(f"Direct (One-shot)\nF1: {avg_f1:.2%}\n"
+        f.write(f"Direct (One-shot)\nEM: {avg_em:.2%}\nF1: {avg_f1:.2%}\n"
                 f"API失败: {api_failed}/{len(samples)}, 参与统计: {n_valid}题\n\n")
         for s, p in zip(samples, preds):
+            em = "1" if p is not None and exact_match(p, s.gold_answer) else "0"
             f1 = f"{token_f1(p, s.gold_answer):.2f}" if p is not None else "N/A"
-            f.write(f"Q: {s.question}\nPred: {p}\nGold: {s.gold_answer}\nF1={f1}\n\n")
+            f.write(f"Q: {s.question}\nPred: {p}\nGold: {s.gold_answer}\nEM={em} F1={f1}\n\n")
     print(f"明细: {out}", flush=True)
 
 

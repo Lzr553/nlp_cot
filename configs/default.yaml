@@ -8,20 +8,23 @@ seed: 42
 output_dir: ./output
 
 # 并发题目数 (同时跑几道题; 1 = 串行; 太大可能触发 API 限流)
-max_workers: 8
+max_workers: 3
 
 # ---------------------------------------------------------------------------
 # LLM API 配置
 # ---------------------------------------------------------------------------
 llm:
   provider: deepseek
+  # provider: zhipu
   api_key: ""
   api_base: "https://api.deepseek.com/v1"
+  # api_base: "https://open.bigmodel.cn/api/paas/v4"
   model: "deepseek-v4-pro"
-  max_tokens: 2048
+  # model: "glm-4-flash"
+  max_tokens: 8192
   temperature: 0.0
   top_p: 1.0
-  timeout: 120
+  timeout: 180
 
 # ---------------------------------------------------------------------------
 # 数据配置

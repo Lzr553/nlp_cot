@@ -253,11 +253,20 @@ def run_strategy(
     return preds, acc, api_failed, format_failed
 
 
-def save_detail(out_path: Path, model: str, strategy_label: str,
-                samples: list[MATHSample], preds: list) -> None:
-    """将每题预测 vs 金标写入文件供人工核查。"""
+def save_results(out_path: Path, strategy_label: str, model: str,
+                 samples: list[MATHSample], preds: list,
+                 acc: float, api_failed: int, format_failed: int) -> None:
+    """保存 MATH 实验结果：汇总指标 + 逐题明细。"""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    n_valid = len(samples) - api_failed
     with open(out_path, "w", encoding="utf-8") as f:
-        f.write(f"# 模型: {model}  策略: {strategy_label}\n\n")
+        f.write(f"{strategy_label}\n")
+        f.write(f"模型: {model}\n")
+        f.write(f"准确率: {acc:.2%}\n")
+        f.write(
+            f"API失败: {api_failed}/{len(samples)}, "
+            f"无答案计错: {format_failed}, 参与统计: {n_valid}题\n\n"
+        )
         for i, (s, p) in enumerate(zip(samples, preds)):
             if p is None:
                 mark = "API失败"

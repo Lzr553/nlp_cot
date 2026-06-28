@@ -14,23 +14,28 @@ CoT 推理策略探索与评测框架 — 选题二。
 
 ```
 nlp_cot/
-├── math/                        # MATH 竞赛数学实验
-│   ├── direct.py                # Direct（无 CoT 基线）
-│   ├── cot.py                   # Few-shot CoT
-│   ├── sc.py                    # Self-Consistency
-│   ├── ma.py                    # Multi-Agent Debate
-│   ├── verifier.py              # Step-Aware Verifier
-│   └── compare.py               # 一次性跑所有策略，输出对比表
-├── ircot/
-│   ├── run.py                   # HotpotQA: IRCoT vs Direct
-│   └── output/                  # 实验结果输出
+├── src/
+│   ├── math/                    # MATH 竞赛数学实验
+│   │   ├── direct.py            # Direct（无 CoT 基线）
+│   │   ├── cot.py               # Few-shot CoT
+│   │   ├── sc.py                # Self-Consistency
+│   │   ├── ma.py                # Multi-Agent Debate
+│   │   ├── verifier.py          # Step-Aware Verifier
+│   │   └── compare.py           # 一次性跑所有策略，输出对比表
+│   ├── hotpotqa/                # HotpotQA 多跳问答实验
+│   │   ├── direct.py            # Direct 基线
+│   │   └── ircot.py             # IRCoT
+│   └── cot_reasoning/           # 核心库
+│       ├── config.py            # 配置 dataclass
+│       ├── llm/client.py        # OpenAI 兼容 API 客户端
+│       ├── data/math_dataset.py # MATH 数据加载 + SymPy 等价匹配
+│       ├── math_strategies.py   # MATH 策略函数 + 评估工具
+│       └── hotpotqa_strategies.py
+├── scripts/
+│   └── download_hotpotqa.py     # 下载 HotpotQA 验证集
 ├── configs/default.yaml         # API 配置（模型、并发数等）
-├── .hotpotqa_dev.json           # HotpotQA 验证集缓存
-└── src/cot_reasoning/
-    ├── config.py                # 配置 dataclass
-    ├── llm/client.py            # OpenAI 兼容 API 客户端
-    ├── data/math_dataset.py     # MATH 数据加载 + SymPy 等价匹配
-    └── math_strategies.py       # 所有策略函数 + 评估工具（被 math/ 导入）
+├── data/.hotpotqa_dev.json      # HotpotQA 验证集缓存（需下载，不进 git）
+└── output/                      # 实验结果输出
 ```
 
 ## 快速开始
@@ -51,28 +56,37 @@ DEEPSEEK_API_KEY=sk-...
 
 或在 `configs/default.yaml` 里填写 `llm.api_key`。
 
-### 3. 运行实验
+### 3. 准备 HotpotQA 数据
+
+MATH 数据集会在首次运行时通过 HuggingFace 自动下载。HotpotQA 需手动下载：
+
+```bash
+python scripts/download_hotpotqa.py
+```
+
+### 4. 运行实验
 
 **单独跑某个策略（MATH）：**
 
 ```bash
-python math/direct.py -n 50         # Direct 基线
-python math/cot.py -n 50            # Few-shot CoT
-python math/sc.py -n 50             # Self-Consistency
-python math/ma.py -n 50             # Multi-Agent Debate
-python math/verifier.py -n 50       # Step-Aware Verifier
+python src/math/direct.py -n 50         # Direct 基线
+python src/math/cot.py -n 50            # Few-shot CoT
+python src/math/sc.py -n 50             # Self-Consistency
+python src/math/ma.py -n 50             # Multi-Agent Debate
+python src/math/verifier.py -n 50       # Step-Aware Verifier
 ```
 
 **一次性跑所有策略对比：**
 
 ```bash
-python math/compare.py -n 50
+python src/math/compare.py -n 50
 ```
 
-**HotpotQA IRCoT 实验：**
+**HotpotQA 实验：**
 
 ```bash
-python ircot/run.py -n 100
+python src/hotpotqa/direct.py -n 100    # Direct 基线
+python src/hotpotqa/ircot.py -n 100     # IRCoT
 ```
 
 **常用参数：**

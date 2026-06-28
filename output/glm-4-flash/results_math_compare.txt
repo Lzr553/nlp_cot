@@ -1,0 +1,9 @@
+MATH 五策略对比
+模型: glm-4-flash
+Level: 5-5  题量: 50
+
+Direct (无CoT): 4.00%  (API失败 0/50, 无答案 0, 参与统计 50题)
+Few-shot CoT: 48.94%  Δ+44.94%  (API失败 3/50, 无答案 5, 参与统计 47题)
+Self-Consistency (SC): 50.00%  Δ+1.06%  (API失败 0/50, 无答案 0, 参与统计 50题)
+Multi-Agent Debate: 58.00%  Δ+8.00%  (API失败 0/50, 无答案 0, 参与统计 50题)
+Step-Aware Verifier: 54.00%  Δ-4.00%  (API失败 0/50, 无答案 0, 参与统计 50题)

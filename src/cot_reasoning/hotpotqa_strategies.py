@@ -23,7 +23,10 @@ class HotpotSample:
 
 def load_hotpotqa(cache_path: Path, max_samples: int = 100) -> list[HotpotSample]:
     if not cache_path.exists():
-        raise FileNotFoundError(f"缓存文件不存在: {cache_path}")
+        raise FileNotFoundError(
+            f"缓存文件不存在: {cache_path}\n"
+            f"请先运行: python scripts/download_hotpotqa.py"
+        )
     with open(cache_path, encoding="utf-8") as f:
         data = json.load(f)
     samples = []
@@ -55,6 +58,11 @@ def token_f1(pred: str, gold: str) -> float:
     p = num_same / len(pred_tok)
     r = num_same / len(gold_tok)
     return 2 * p * r / (p + r)
+
+
+def exact_match(pred: str, gold: str) -> bool:
+    """HotpotQA 标准 EM：归一化后完全匹配。"""
+    return bool(pred and gold and _normalize(pred) == _normalize(gold))
 
 
 # ─────────────── 工具 ───────────────
@@ -161,11 +169,14 @@ def reason_ircot(sample: HotpotSample, client: LLMClient,
 # ─────────────── 评估工具 ───────────────
 
 def run_strategy(fn, samples: list[HotpotSample],
-                 workers: int) -> tuple[list, float, int]:
-    """返回 (preds, avg_f1, api_failed)。None pred 剔除出分母。"""
+                 workers: int) -> tuple[list, float, float, int]:
+    """返回 (preds, avg_f1, avg_em, api_failed)。None pred 剔除出分母。"""
     with ThreadPoolExecutor(max_workers=workers) as ex:
         preds = list(ex.map(fn, samples))
     api_failed = sum(1 for p in preds if p is None)
     valid = [(p, s) for p, s in zip(preds, samples) if p is not None]
-    avg_f1 = sum(token_f1(p, s.gold_answer) for p, s in valid) / len(valid) if valid else 0.0
-    return preds, avg_f1, api_failed
+    if not valid:
+        return preds, 0.0, 0.0, api_failed
+    avg_f1 = sum(token_f1(p, s.gold_answer) for p, s in valid) / len(valid)
+    avg_em = sum(exact_match(p, s.gold_answer) for p, s in valid) / len(valid)
+    return preds, avg_f1, avg_em, api_failed

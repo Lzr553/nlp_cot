@@ -1,0 +1,505 @@
+IRCoT (3步)
+EM: 54.00%
+F1: 72.84%
+API失败: 0/100, 参与统计: 100题
+
+Q: Were Scott Derrickson and Ed Wood of the same nationality?
+Pred: yes
+Gold: yes
+EM=1 F1=1.00
+
+Q: What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?
+Pred: U
+Gold: Chief of Protocol
+EM=0 F1=0.00
+
+Q: What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?
+Pred: Animorphs
+Gold: Animorphs
+EM=1 F1=1.00
+
+Q: Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?
+Pred: Cannot be determined
+Gold: no
+EM=0 F1=0.00
+
+Q: The director of the romantic comedy "Big Stone Gap" is based in what New York city?
+Pred: New York City
+Gold: Greenwich Village, New York City
+EM=0 F1=0.75
+
+Q: 2014 S/S is the debut album of a South Korean boy group that was formed by who?
+Pred: YG Entertainment
+Gold: YG Entertainment
+EM=1 F1=1.00
+
+Q: Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?
+Pred: Eenasul Fateh
+Gold: Eenasul Fateh
+EM=1 F1=1.00
+
+Q: The arena where the Lewiston Maineiacs played their home games can seat how many people?
+Pred: 3,677
+Gold: 3,677 seated
+EM=0 F1=0.67
+
+Q: Who is older, Annie Morton or Terry Richardson?
+Pred: Terry Richardson
+Gold: Terry Richardson
+EM=1 F1=1.00
+
+Q: Are Local H and For Against both from the United States?
+Pred: Cannot be determined from the context
+Gold: yes
+EM=0 F1=0.00
+
+Q: What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?
+Pred: Kansas Song (We're From Kansas)
+Gold: Kansas Song
+EM=0 F1=0.57
+
+Q: What screenwriter with credits for "Evolution" co-wrote a film starring Nicolas Cage and Téa Leoni?
+Pred: David Weissman
+Gold: David Weissman
+EM=1 F1=1.00
+
+Q: What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?
+Pred: 1999
+Gold: 1999
+EM=1 F1=1.00
+
+Q: Are Random House Tower and 888 7th Avenue both used for real estate?
+Pred: yes
+Gold: no
+EM=0 F1=0.00
+
+Q: The football manager who recruited David Beckham managed Manchester United during what timeframe?
+Pred: 1986 to 2013
+Gold: from 1986 to 2013
+EM=0 F1=0.86
+
+Q: Brown State Fishing Lake is in a country that has a population of how many inhabitants ?
+Pred: The United States has a population of approximately 335 million inhabitants
+Gold: 9,984
+EM=0 F1=0.00
+
+Q: The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?
+Pred: North Atlantic Conference
+Gold: the North Atlantic Conference
+EM=1 F1=1.00
+
+Q: Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?
+Pred: yes
+Gold: yes
+EM=1 F1=1.00
+
+Q: Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?
+Pred: 1969 to 1974
+Gold: 1969 until 1974
+EM=0 F1=0.67
+
+Q: Which writer was from England, Henry Roth or Robert Erskine Childers?
+Pred: Robert Erskine Childers
+Gold: Robert Erskine Childers DSC
+EM=0 F1=0.86
+
+Q: Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?
+Pred: Pedro Rodríguez
+Gold: Pedro Rodríguez
+EM=1 F1=1.00
+
+Q: This singer of A Rather Blustery Day also voiced what hedgehog?
+Pred: Sonic the Hedgehog
+Gold: Sonic
+EM=0 F1=0.67
+
+Q: Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?
+Pred: Keyboard
+Gold: keyboard function keys
+EM=0 F1=0.50
+
+Q: Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice? 
+Pred: Badly Drawn Boy
+Gold: Badly Drawn Boy
+EM=1 F1=1.00
+
+Q: What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?
+Pred: IFFHS World's Best Goalkeeper
+Gold: World's Best Goalkeeper
+EM=0 F1=0.86
+
+Q: Who was the writer of These Boots Are Made for Walkin' and who died in 2007?
+Pred: Lee Hazlewood
+Gold: Barton Lee Hazlewood
+EM=0 F1=0.80
+
+Q: The 2011–12 VCU Rams men's basketball team, led by third year head coach Shaka Smart, represented Virginia Commonwealth University which was founded in what year?
+Pred: 1838
+Gold: 1838
+EM=1 F1=1.00
+
+Q: Are both Dictyosperma, and Huernia described as a genus?
+Pred: yes
+Gold: yes
+EM=1 F1=1.00
+
+Q: Kaiser Ventures corporation was founded by an American industrialist who became known as the father of modern American shipbuilding?
+Pred: Henry J
+Gold: Henry J. Kaiser
+EM=0 F1=0.80
+
+Q: What is the name for the adventure in "Tunnels and Trolls", a game designed by Ken St. Andre?
+Pred: solitaire adventure
+Gold: Arena of Khazan
+EM=0 F1=0.00
+
+Q: When was Poison's album "Shut Up, Make Love" released?
+Pred: It's a single, not an album; released in February 2000
+Gold: 2000
+EM=0 F1=0.22
+
+Q: Hayden is a singer-songwriter from Canada, but where does Buck-Tick hail from?
+Pred: Japan
+Gold: Fujioka, Gunma
+EM=0 F1=0.00
+
+Q: Which  French ace pilot and adventurer fly L'Oiseau Blanc
+Pred: Charles Nungesser
+Gold: Charles Eugène
+EM=0 F1=0.50
+
+Q: Are Freakonomics and In the Realm of the Hackers both American documentaries?
+Pred: no
+Gold: no
+EM=1 F1=1.00
+
+Q: Which band, Letters to Cleo or Screaming Trees, had more members?
+Pred: Letters to Cleo
+Gold: Letters to Cleo
+EM=1 F1=1.00
+
+Q: Alexander Kerensky was defeated and destroyed by the Bolsheviks in the course of a civil war that ended when ?
+Pred: October 1922
+Gold: October 1922
+EM=1 F1=1.00
+
+Q: Seven Brief Lessons on Physics was written by an Italian physicist that has worked in France since what year?
+Pred: 2000
+Gold: 2000
+EM=1 F1=1.00
+
+Q: The Livesey Hal War Memorial commemorates the fallen of which war, that had over 60 million casualties?
+Pred: World War II
+Gold: World War II
+EM=1 F1=1.00
+
+Q: Are both Elko Regional Airport and Gerald R. Ford International Airport located in Michigan?
+Pred: no
+Gold: no
+EM=1 F1=1.00
+
+Q: Ralph Hefferline was a psychology professor at a university that is located in what city?
+Pred: New York City
+Gold: New York City
+EM=1 F1=1.00
+
+Q: Which dog's ancestors include Gordon and Irish Setters: the Manchester Terrier or the Scotch Collie?
+Pred: Scotch Collie
+Gold: Scotch Collie
+EM=1 F1=1.00
+
+Q: Where is the company that Sachin Warrier worked for as a software engineer headquartered? 
+Pred: Mumbai, Maharashtra
+Gold: Mumbai
+EM=0 F1=0.67
+
+Q: A Japanese manga series based on a 16 year old high school student Ichitaka Seto, is written and illustrated by someone born in what year?
+Pred: 1962
+Gold: 1962
+EM=1 F1=1.00
+
+Q: The battle in which Giuseppe Arimondi lost his life secured what for Ethiopia?
+Pred: Ethiopian sovereignty
+Gold: sovereignty
+EM=0 F1=0.67
+
+Q: Alfred Balk served as the secretary of the Committee on the Employment of Minority Groups in the News Media under which United States Vice President?
+Pred: Nelson Rockefeller
+Gold: Nelson Rockefeller
+EM=1 F1=1.00
+
+Q: A medieval fortress in Dirleton, East Lothian, Scotland borders on the south side of what coastal area?
+Pred: Firth of Forth
+Gold: Yellowcraig
+EM=0 F1=0.00
+
+Q: Who is the writer of this song that was inspired by words on a tombstone and was the first track on the box set Back to Mono?
+Pred: Phil Spector
+Gold: Phil Spector
+EM=1 F1=1.00
+
+Q: What type of forum did a former Soviet statesman initiate?
+Pred: World Summit of Nobel Peace Laureates
+Gold: Organizations could come together to address global issues
+EM=0 F1=0.00
+
+Q: Are Ferocactus and Silene both types of plant?
+Pred: yes
+Gold: yes
+EM=1 F1=1.00
+
+Q: Which British first-generation jet-powered medium bomber was used in the South West Pacific theatre of World War II?
+Pred: None
+Gold: English Electric Canberra
+EM=0 F1=0.00
+
+Q: Which year and which conference was the 14th season for this conference as part of the NCAA Division that the Colorado Buffaloes played in with a record of 2-6 in conference play?
+Pred: 2009 Big 12 Conference
+Gold: 2009 Big 12 Conference
+EM=1 F1=1.00
+
+Q: In 1991 Euromarché was bought by a chain that operated how any hypermarkets at the end of 2016?
+Pred: 1,462
+Gold: 1,462
+EM=1 F1=1.00
+
+Q: What race track in the midwest hosts a 500 mile race eavery May?
+Pred: Indianapolis Motor Speedway
+Gold: Indianapolis Motor Speedway
+EM=1 F1=1.00
+
+Q: In what city did the "Prince of tenors" star in a film based on an opera by Giacomo Puccini?
+Pred: Rome
+Gold: Rome
+EM=1 F1=1.00
+
+Q: Ellie Goulding worked with what other writers on her third studio album, Delirium?
+Pred: Savan Kotecha, Ilya Salmanzadeh, Tove Lo, Max Martin, and Ali Payami
+Gold: Max Martin, Savan Kotecha and Ilya Salmanzadeh
+EM=0 F1=0.78
+
+Q: Which Australian city founded in 1838 contains a boarding school opened by a Prime Minister of Australia and named after a school in London of the same name.
+Pred: Marion
+Gold: Marion, South Australia
+EM=0 F1=0.50
+
+Q: D1NZ is a series based on what oversteering technique?
+Pred: drifting
+Gold: Drifting
+EM=1 F1=1.00
+
+Q: who is younger Keith Bostic or Jerry Glanville ?
+Pred: Keith Bostic is younger
+Gold: Keith Bostic
+EM=0 F1=0.67
+
+Q: According to the 2001 census, what was the population of the city in which Kirton End is located?
+Pred: The provided context does not contain information about Kirton End
+Gold: 35,124
+EM=0 F1=0.00
+
+Q: Are both Cypress and Ajuga genera?
+Pred: no
+Gold: no
+EM=1 F1=1.00
+
+Q: What distinction is held by the former NBA player who was a member of the Charlotte Hornets during their 1992-93 season and was head coach for the WNBA team Charlotte Sting?
+Pred: shortest NBA player ever
+Gold: shortest player ever to play in the National Basketball Association
+EM=0 F1=0.46
+
+Q: What is the name of the executive producer of the film that has a score composed by Jerry Goldsmith?
+Pred: Steven Spielberg
+Gold: Ronald Shusett
+EM=0 F1=0.00
+
+Q: Who was born earlier, Emma Bull or Virginia Woolf?
+Pred: Virginia Woolf
+Gold: Adeline Virginia Woolf
+EM=0 F1=0.80
+
+Q: What was the Roud Folk Song Index of the nursery rhyme inspiring What Are Little Girls Made Of?
+Pred: 821
+Gold: 821
+EM=1 F1=1.00
+
+Q: Scott Parkin has been a vocal critic of Exxonmobil and another corporation that has operations in how many countries ?
+Pred: more than 70
+Gold: more than 70 countries
+EM=0 F1=0.86
+
+Q: What WB supernatrual drama series was Jawbreaker star Rose Mcgowan best known for being in?
+Pred: Charmed
+Gold: Charmed
+EM=1 F1=1.00
+
+Q: Vince Phillips held a junior welterweight title by an organization recognized by what larger Hall of Fame?
+Pred: International Boxing Hall of Fame
+Gold: International Boxing Hall of Fame
+EM=1 F1=1.00
+
+Q: What is the name of the singer who's song was released as the lead single from the album "Confessions", and that had popular song stuck behind for eight consecutive weeks?
+Pred: Usher
+Gold: Usher
+EM=1 F1=1.00
+
+Q: who is the younger brother of The episode guest stars of The Hard Easy 
+Pred: Bill Murray
+Gold: Bill Murray
+EM=1 F1=1.00
+
+Q: The 2017–18 Wigan Athletic F.C. season will be a year in which the team competes in the league cup known as what for sponsorship reasons?
+Pred: Carabao Cup
+Gold: Carabao Cup
+EM=1 F1=1.00
+
+Q: Which of Tara Strong major voice role in animated series is an American animated television series based on the DC Comics fictional superhero team, the "Teen Titans"?
+Pred: Raven
+Gold: Teen Titans Go!
+EM=0 F1=0.00
+
+Q: What is the inhabitant of the city where  122nd SS-Standarte was formed in2014
+Pred: Strasbourgeois
+Gold: 276,170 inhabitants
+EM=0 F1=0.00
+
+Q: What color clothing do people of the Netherlands wear during Oranjegekte or to celebrate the national holiday Koningsdag? 
+Pred: orange
+Gold: orange
+EM=1 F1=1.00
+
+Q: What was the name of the 1996 loose adaptation of William Shakespeare's "Romeo & Juliet" written by James Gunn?
+Pred: Tromeo and Juliet
+Gold: Tromeo and Juliet
+EM=1 F1=1.00
+
+Q: Robert Suettinger was the national intelligence officer under which former Governor of Arkansas?
+Pred: Bill Clinton
+Gold: William Jefferson Clinton
+EM=0 F1=0.40
+
+Q: What American professional Hawaiian surfer born 18 October 1992 won the Rip Curl Pro Portugal?
+Pred: John John Florence
+Gold: John John Florence
+EM=1 F1=1.00
+
+Q: What is the middle name of the actress who plays Bobbi Bacha in Suburban Madness?
+Pred: Ann
+Gold: Ann
+EM=1 F1=1.00
+
+Q: Alvaro Mexia had a diplomatic mission with which tribe of indigenous people?
+Pred: The Ais tribe
+Gold: Apalachees
+EM=0 F1=0.00
+
+Q: What nationality were social anthropologists Alfred Gell and Edmund Leach?
+Pred: British
+Gold: British
+EM=1 F1=1.00
+
+Q: In which year was the King who made the 1925 Birthday Honours born?
+Pred: 1865
+Gold: 1865
+EM=1 F1=1.00
+
+Q: What is the county seat of the county where East Lempster, New Hampshire is located?
+Pred: Newport
+Gold: Newport
+EM=1 F1=1.00
+
+Q: The Album Against the Wind was the 11th Album of a Rock singer Robert C Seger born may 6 1945. What was the Rock singers stage name ?
+Pred: Bob Seger
+Gold: Bob Seger
+EM=1 F1=1.00
+
+Q: Rostker v. Goldberg held that the practice of what way of filling armed forces vacancies was consitutional?
+Pred: requiring only men to register for the draft
+Gold: Conscription
+EM=0 F1=0.00
+
+Q: Handi-Snacks are a snack food product line sold by what American multinational confectionery, food, and beverage company that is based in Illinois?
+Pred: Mondelez International
+Gold: Mondelez International, Inc.
+EM=0 F1=0.80
+
+Q: What was the name of a woman from the book titled "Their Lives: The Women Targeted by the Clinton Machine " and was also a former white house intern?
+Pred: Monica Lewinsky
+Gold: Monica Lewinsky
+EM=1 F1=1.00
+
+Q: When was the American lawyer, lobbyist and political consultant who was a senior member of the presidential campaign of Donald Trump born?
+Pred: April 1, 1949
+Gold: April 1, 1949
+EM=1 F1=1.00
+
+Q: In what year was the novel that Lourenço Mutarelli based "Nina" on based first published?
+Pred: 1866
+Gold: 1866
+EM=1 F1=1.00
+
+Q: Where are Teide National Park and Garajonay National Park located?
+Pred: In the Canary Islands, Spain
+Gold: Canary Islands, Spain
+EM=0 F1=0.86
+
+Q: How many copies of Roald Dahl's variation on a popular anecdote sold?
+Pred: Not specified
+Gold: 250 million
+EM=0 F1=0.00
+
+Q: What occupation do Chris Menges and Aram Avakian share?
+Pred: film director
+Gold: director
+EM=0 F1=0.67
+
+Q: Andrew Jaspan was the co-founder of what not-for-profit media outlet?
+Pred: The Conversation
+Gold: The Conversation
+EM=1 F1=1.00
+
+Q: Which American film director hosted the 18th Independent Spirit Awards in 2002?
+Pred: John Waters
+Gold: John Waters
+EM=1 F1=1.00
+
+Q: Where does the hotel and casino located in which Bill Cosby's third album was recorded?
+Pred: on the Las Vegas Strip in Paradise, Nevada
+Gold: Las Vegas Strip in Paradise
+EM=0 F1=0.83
+
+Q: Do the drinks Gibson and Zurracapote both contain gin?
+Pred: The context does not provide information about Zurracapote
+Gold: no
+EM=0 F1=0.00
+
+Q: In what month is the annual documentary film festival, that is presented by the fortnightly published British journal of literary essays, held? 
+Pred: March and April
+Gold: March and April
+EM=1 F1=1.00
+
+Q: Tysons Galleria is located in what county?
+Pred: Fairfax County
+Gold: Fairfax County
+EM=1 F1=1.00
+
+Q: Bordan Tkachuk was the CEO of a company that provides what sort of products?
+Pred: computer hardware and IT products
+Gold: IT products and services
+EM=0 F1=0.67
+
+Q: Which filmmaker was known for animation, Lev Yilmaz or Pamela B. Green?
+Pred: Lev Yilmaz
+Gold: Levni Yilmaz
+EM=0 F1=0.50
+
+Q: In which city is the ambassador of the Rabat-Salé-Kénitra administrative region to China based?
+Pred: Beijing
+Gold: Beijing
+EM=1 F1=1.00
+
+Q: Are Yingkou and Fuding the same level of city?
+Pred: no
+Gold: no
+EM=1 F1=1.00
+

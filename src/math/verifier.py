@@ -1,7 +1,6 @@
-"""Step-Aware Verifier — python math/verifier.py -n 50 [--paths 5 --workers 3]"""
-from _common import ROOT, base_parser, setup, print_result
-from cot_reasoning.math_strategies import reason_verifier, run_strategy, save_detail
-from pathlib import Path
+"""Step-Aware Verifier — python src/math/verifier.py -n 50 [--paths 5 --workers 3]"""
+from _common import ROOT, base_parser, setup, print_result, result_path
+from cot_reasoning.math_strategies import reason_verifier, run_strategy, save_results
 
 def main():
     p = base_parser()
@@ -12,15 +11,16 @@ def main():
     config, client_det, client_sample, samples = setup(args)
     config.max_workers = args.workers
 
+    label = f"Step-Aware Verifier ({args.paths}路)"
     preds, acc, api_failed, fmt_failed = run_strategy(
         lambda s: reason_verifier(s, client_sample, client_det, num_paths=args.paths),
         samples, config.max_workers)
-    print_result(f"Step-Aware Verifier ({args.paths}路)",
-                 acc, api_failed, fmt_failed, len(samples))
+    print_result(label, acc, api_failed, fmt_failed, len(samples))
 
-    out = ROOT / "output" / "math_detail_verifier.txt"
-    save_detail(out, config.llm.model, "Step-Aware Verifier", samples, preds)
-    print(f"明细: {out}", flush=True)
+    out = result_path(config, "results_verifier_math.txt")
+    save_results(out, label, config.llm.model, samples, preds,
+                 acc, api_failed, fmt_failed)
+    print(f"结果: {out}", flush=True)
 
 if __name__ == "__main__":
     main()

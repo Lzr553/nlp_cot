@@ -52,3 +52,9 @@ def print_result(label: str, acc: float, api_failed: int,
     print(f"  {label:<25} {acc:.2%}  "
           f"(API失败 {api_failed}/{total} 剔除; 无答案 {fmt_failed} 计错; 参与统计 {n_valid}题)",
           flush=True)
+
+
+def result_path(config, filename: str) -> Path:
+    """output/{model_name}/{filename}"""
+    from cot_reasoning.output_paths import result_path as _rp
+    return _rp(ROOT, config.output_dir, config.llm.model, filename)
